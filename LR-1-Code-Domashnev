@@ -1,0 +1,104 @@
+import copy
+#1.Числа и арифметика
+a = int(42)
+b = float(42.42)
+print(a+b,a-b,a*b,a/b)
+
+pi = 3.14159
+print(round(pi*5**2,2))
+print("Площадь круга:",round(pi*5**2,2))
+
+#2.Работа со строками
+text = " Hello, Python! "
+text = text.strip()
+text = text.replace('!','?',1)
+text = text.upper()
+print(text)
+
+text1 = " Hello, Python! "
+text1 = text1.strip()
+text1 = text1.lower()
+if text1=="hello, python!":
+    print("да")
+else:
+    print("no")
+
+#3.Списки
+numbers = [7,2,5]
+numbers.append(4)
+numbers.insert(1,10)
+numbers.extend([1,1,1])
+numbers.remove(7)
+lol = numbers.pop()
+print(lol)
+numbers=sorted(numbers)
+numbers.reverse()
+print(numbers.count(2))
+print(numbers.index(1,1))
+swag = numbers.copy()
+numbers = numbers.clear()
+print(numbers,swag)
+
+#4.Кортежи
+t=(1,2,3)
+t1=(4,5)
+t2 = t + t1
+print(t2)
+print(t2.count(4))
+print(t2.index(3),t)
+
+#5.Множества
+values=[3,1,3,2,1,5,2]
+unique_values = set(values)
+print(unique_values,len(unique_values))
+a = 42
+for i in unique_values:
+    if a==i:
+        print("no")
+    a=i
+other={2,4,5}
+print(unique_values & other)
+print(unique_values | other)
+print(unique_values - other,other - unique_values)
+
+#6.Словари
+scores = {"Alice":85,"Bob":90}
+scores["Charlie"] = 78
+scores["Bob"] = 95
+print(scores.get("Dave","не найден"))
+print(scores.get("Alice","не найден"))
+scores.pop("Alice")
+print(scores,len(scores))
+assert "Alice" not in scores
+print(scores.keys(),scores.values())
+
+#7. Комбинированное задание
+text33 = """
+    Python is a powerful programming language. 
+    It is used in data science, web development, automation, and many other fields!
+    PYTHON is easy to learn, yet very versatile.
+"""
+text3 = text33.strip()
+text3 = text3.lower()
+text3 = text3.replace("!",".")
+text4 = text3.split(".")
+text5 = text4[0]
+text6 = text5.split(' ')
+print(text5,text6)
+print(text6.count("python"))
+print(text5.startswith("python"),text5.endswith("language"))
+print(len(text5),text5.count("a"),text5.find("data"))
+text7 = "-".join(text6)
+print(text7)
+slovar={}
+for i in text6:
+    slovar[i]=text6.count(i)
+print(slovar)
+def clean_text(text):
+    text = text.lower()
+    text = text.strip()
+    text = text.replace(".","")
+    text = text.replace(",", "")
+    text = text.replace("!", "")
+    print(text)
+clean_text(text33)
